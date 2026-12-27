@@ -1,0 +1,12 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Edit refused{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <p class="eyebrow">403 · Permission denied</p>
+    <h1>Edit refused</h1>
+    <p>Only the author of a post can change it. You are signed in, but this post belongs to another account.</p>
+    <a class="button secondary" href="{% url 'blogs:home' %}">Back to all posts</a>
+  </section>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}Post not found{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <p class="eyebrow">404 · Not found</p>
+    <h1>Post not found</h1>
+    <p>There is no article at this address.</p>
+    <a class="button secondary" href="{% url 'blogs:home' %}">Back to all posts</a>
+  </section>
+{% endblock %}

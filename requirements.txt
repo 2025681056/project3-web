@@ -1,0 +1,3 @@
+# 项目三- Web开发-Django.pptx 参考第 36 页约定：Django 5.2 系列
+# 安装：python -m pip install -r requirements.txt
+Django~=5.2.0

@@ -1,0 +1,16 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}New post{% endblock %}
+
+{% block content %}
+  <section class="form-card">
+    <p class="eyebrow">Write a post</p>
+    <h1>New post</h1>
+    <form method="post">
+      {% csrf_token %}
+      {{ form.as_p }}
+      <button type="submit" class="button">Save</button>
+      <a class="button secondary" href="{% url 'blogs:home' %}">Cancel</a>
+    </form>
+  </section>
+{% endblock %}

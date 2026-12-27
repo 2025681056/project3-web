@@ -1,0 +1,32 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ blog_author_name }} · Home{% endblock %}
+
+{% block content %}
+  <section class="intro">
+    <p class="eyebrow">About the author</p>
+    <h1>{{ blog_author_name }}</h1>
+    <p class="intro-bio">{{ blog_author_bio }}</p>
+  </section>
+
+  <section class="posts">
+    <div class="section-head">
+      <h2>All posts</h2>
+      {% if user.is_authenticated %}
+        <a class="button" href="{% url 'blogs:new_post' %}">New post</a>
+      {% endif %}
+    </div>
+
+    <ul class="post-list">
+      {% for post in posts %}
+        <li class="post-item">
+          <a class="post-title" href="{% url 'blogs:detail' pk=post.pk %}">{{ post.title }}</a>
+          <span class="post-meta">{{ post.date_added|date:"j M Y" }} · by {{ post.owner.username }}</span>
+          <p class="post-excerpt">{{ post.text|truncatewords:30 }}</p>
+        </li>
+      {% empty %}
+        <li class="empty">No posts yet.</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

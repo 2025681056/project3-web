@@ -1,0 +1,17 @@
+{% extends "blogs/base.html" %}
+
+{% block title %}{{ post.title }}{% endblock %}
+
+{% block content %}
+  <article class="post">
+    <p class="eyebrow">{{ post.date_added|date:"j M Y" }} · by {{ post.owner.username }}</p>
+    <h1>{{ post.title }}</h1>
+    <div class="post-text">{{ post.text|linebreaks }}</div>
+    <div class="actions">
+      <a class="button secondary" href="{% url 'blogs:home' %}">Back to all posts</a>
+      {% if user.is_authenticated and user == post.owner %}
+        <a class="button" href="{% url 'blogs:edit_post' pk=post.pk %}">Edit post</a>
+      {% endif %}
+    </div>
+  </article>
+{% endblock %}
