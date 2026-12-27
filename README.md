@@ -53,18 +53,7 @@ python manage.py check
 python manage.py test blogs
 ```
 
-## 3. 演示数据准备（需本地手工完成）
-
-作业要求「Create a Django superuser and add two short posts in the admin site」，验收又要求用两个普通账号加一个退出登录的会话演示权限，因此以下步骤必须在本地执行：
-
-1. `python manage.py createsuperuser`，按提示输入用户名、邮箱与密码。目的是获得管理后台账号。
-2. `python manage.py runserver` 后打开 `http://127.0.0.1:8000/admin/`，在 `Blog posts` 中新增两篇短文并分别为其选择 owner。目的是让首页出现带日期的两篇文章，用于检查日期顺序与列表展示。
-3. 在管理后台 `Users` 中再建两个普通账号（课件示例名 Mina 与 Kai，密码自行设定）。目的是演示「作者可编辑、他人被拒绝」。
-4. 演示时保留一个退出登录的浏览器窗口或隐私窗口，用于验证访客仍能阅读文章。
-
-若两篇初始文章由超级用户创建，编辑演示应使用拥有该文章的普通账号；也可以在管理后台把 owner 设为 Mina，再由 Kai 尝试编辑。
-
-## 4. 页面与路由
+## 3. 页面与路由
 
 | 动作 | 路径 | 允许谁 | 页面行为 |
 | --- | --- | --- | --- |
@@ -77,7 +66,7 @@ python manage.py test blogs
 
 `Blog/urls.py` 把请求分发给 `blogs/urls.py`，并把账号路由挂在 `accounts/` 下；应用命名空间为 `blogs`，路由名依次为 `home`、`detail`、`new_post`、`edit_post`。
 
-## 5. 权限与响应
+## 4. 权限与响应
 
 | 访问者 | 尝试的动作 | 结果 |
 | --- | --- | --- |
@@ -88,7 +77,7 @@ python manage.py test blogs
 
 `blogs/views.py` 的 `edit_post` 先执行 `if post.owner != request.user: raise PermissionDenied`，再处理 GET / POST 表单；详情页的「Edit post」按钮也只在 `user == post.owner` 时显示，页面提示与服务端判断一致。`PostForm` 只接受 `title` 与 `text`，空标题会被 `form.is_valid()` 拒绝并重新显示带错误的表单，数据库原值不变。
 
-## 6. 文件地图
+## 5. 文件地图
 
 ```
 manage.py                             运行命令
@@ -115,14 +104,6 @@ blogs/templates/404.html              文章不存在提示页
 blogs/static/blogs/style.css          样式
 ```
 
-## 7. 首页作者信息
+## 6. 首页作者信息
 
 `Blog/settings.py` 底部有两个可改值：`BLOG_AUTHOR_NAME`（姓名或 display name）与 `BLOG_AUTHOR_BIO`（写什么内容）。它们通过 `blogs.context_processors.blog_profile` 出现在首页与站点导航。当前是占位值，交付前请替换为本人信息。`SECRET_KEY` 可用环境变量 `DJANGO_SECRET_KEY` 覆盖；`DEBUG = True` 仅用于本地运行。
-
-## 8. 提交物说明
-
-作业要求交 GitHub 仓库链接与 PDF 报告，教师与助教需能访问两者。仓库内已包含 Django 源码、依赖文件 `requirements.txt` 与本 README（环境、依赖、迁移、启动、演示数据准备）。PDF 报告需说明页面流程、数据与页面关系、关键实现、个人改动与验证结果，并附上工作网站截图证据：公开首页带日期的文章、作者本人保存后的编辑结果、另一个账号尝试同样编辑被拒绝的结果。课件明确未把公网部署列为必交条件，本地运行即可验收。计分为 `(代码分 30 + 报告分 70) × 面试系数 0.6–1.0`。
-
-## 9. 遗留骨架
-
-仓库中的 `locallibrary/` 是原 MDN LocalLibrary 练习骨架（项目包 `locallibrary`，应用 `catalog`），与本次作业的 `Blog` / `blogs` / `BlogPost` 约定不兼容，未参与运行，也不属于交付代码。是否需要从仓库删除由本人决定。
